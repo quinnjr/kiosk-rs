@@ -22,7 +22,7 @@ runs:
   steps:
     # Prebuilt: compiling these from source on every run costs minutes and is
     # not covered by the target cache.
-    - uses: taiki-e/install-action@v2
+    - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
       with:
         tool: cargo-deb,cargo-generate-rpm
 

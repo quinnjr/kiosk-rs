@@ -153,9 +153,12 @@ the tag. Two guards run first and fail the release rather than shipping:
 - **`Cargo.toml`'s version must equal the tag**, or the artifacts get their
   filenames from one and their contents from the other.
 
-crates.io is published only if a `CARGO_REGISTRY_TOKEN` secret exists; otherwise
-that step is skipped and `cargo publish` is a one-liner locally. `workflow_dispatch`
-re-runs the whole thing against an existing tag without moving it.
+After the GitHub release, a second job publishes the crate to crates.io with
+Trusted Publishing (OIDC): it runs in the `crates-io` environment, and crates.io
+hands it a short-lived token in exchange for GitHub's OIDC token, so no registry
+token is stored anywhere. It repeats both guards and skips a version that is
+already on crates.io. `workflow_dispatch` re-runs the whole thing against an
+existing tag without moving it.
 
 ## Testing
 
